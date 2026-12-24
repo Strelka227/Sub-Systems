@@ -1,7 +1,7 @@
 {
   "name": "NERV MAGI Systems",
   "short_name": "MAGI",
-  "description": "NERV MAGI Systems console — supercomputer core array simulation and timer subsystem.",
+  "description": "NERV MAGI Systems console — supercomputer core array simulation, timer and neural sync test subsystems.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -44,6 +44,12 @@
       "name": "Timer",
       "short_name": "Timer",
       "url": "./?system=timer",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Sync Test",
+      "short_name": "Sync Test",
+      "url": "./?system=sync",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]

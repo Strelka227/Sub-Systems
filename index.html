@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>NERV MAGI SYSTEMS</title>
 
-<meta name="description" content="NERV MAGI Systems console — supercomputer core array simulation and timer subsystem.">
+<meta name="description" content="NERV MAGI Systems console — supercomputer core array simulation, timer and neural sync test subsystems.">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="color-scheme" content="dark">
 
@@ -29,6 +29,7 @@
   <div class="logo">NERV // MAGI SYSTEMS CONSOLE</div>
   <button class="nav-btn active" data-system="sc">SUPERCOMPUTER</button>
   <button class="nav-btn" data-system="timer">TIMER</button>
+  <button class="nav-btn" data-system="sync">SYNC TEST</button>
   <button class="install-btn" id="installBtn" type="button">INSTALL</button>
 </nav>
 
@@ -225,7 +226,7 @@
     <div class="nge-body">
       <div class="nge-main">
         <div class="nge-label">ESTIMATED OPERATIONAL TIME</div>
-        <canvas id="segCanvas" class="seg-canvas" width="380" height="100"></canvas>
+        <canvas id="segCanvas" class="seg-canvas" width="344" height="100"></canvas>
 
         <div class="nge-progress-wrap">
           <div class="nge-progress-track">
@@ -285,6 +286,193 @@
   </div>
 </section>
 
+<section class="system" id="sys-sync">
+  <div class="ns-root">
+    <div class="ns-header">
+      <span class="ns-logo">NERV // MAGI-04 // NEURAL SYNC SUBSYSTEM</span>
+      <span class="ns-status" id="nsStatus">STANDBY</span>
+    </div>
+
+    <div class="ns-body">
+      <div class="ns-mapbar">
+        <span>PILOT-UNIT INTERFACE MAP // 50 ELECTRODE GROUPS // 5 CHECKPOINTS // 4 CROSS-LINKS</span>
+        <span>PILOT: <span id="nsPilotNow">NOMINAL</span></span>
+      </div>
+
+      <!-- 1950x800 stage, scaled by nsFit(). Wires, checkpoints and electrode groups are built in js/sync.js -->
+      <div class="ns-scale" id="nsScale">
+        <div class="ns-stage" id="nsStage">
+          <svg class="ns-wires" id="nsWires" width="1950" height="800" aria-hidden="true"></svg>
+
+          <div class="ns-start" id="nsStart"><span class="ns-tiny">SEQ-00</span><span class="ns-start-name">START OF TEST</span></div>
+
+          <div id="nsTiles"></div>
+
+          <div class="ns-result" id="nsResult" role="img" aria-label="Sync result: pending">
+            <div class="ns-result-title">SYNC RESULT</div>
+            <div class="ns-result-list">
+              <div class="ns-verdict" data-result="FULL"><span class="ns-lamp"></span><span>FULL</span></div>
+              <div class="ns-verdict" data-result="PARTIAL"><span class="ns-lamp"></span><span>PARTIAL</span></div>
+              <div class="ns-verdict" data-result="FAILED"><span class="ns-lamp"></span><span>FAILED</span></div>
+            </div>
+          </div>
+
+          <div class="ns-linkmap">
+            <div class="ns-linkmap-title"><span>NEURAL LINK MAP</span><span id="nsLinkCount">00 / 05</span></div>
+            <svg class="ns-figure" width="320" height="650" viewBox="0 0 320 650" aria-hidden="true">
+              <g class="ns-brain" id="nsBrain">
+                <polygon class="stem" points="166,128 188,130 182,158 152,158"/>
+                <line x1="176" y1="129" x2="167" y2="158"/>
+                <polygon class="f0" points="194,126 226,116 208,133"/>
+                <polygon class="f1" points="226,116 218,142 208,133"/>
+                <polygon class="f2" points="218,142 192,146 208,133"/>
+                <polygon class="f0" points="192,146 194,126 208,133"/>
+                <polygon class="f0" points="90,90 104,58 140,76"/>
+                <polygon class="f1" points="104,58 146,38 140,76"/>
+                <polygon class="f2" points="146,38 190,42 140,76"/>
+                <polygon class="f0" points="190,42 192,84 140,76"/>
+                <polygon class="f1" points="190,42 222,62 192,84"/>
+                <polygon class="f2" points="222,62 234,94 192,84"/>
+                <polygon class="f0" points="234,94 222,118 192,84"/>
+                <polygon class="f1" points="222,118 160,106 192,84"/>
+                <polygon class="f2" points="222,118 188,128 160,106"/>
+                <polygon class="f0" points="188,128 150,134 160,106"/>
+                <polygon class="f1" points="150,134 110,126 160,106"/>
+                <polygon class="f2" points="110,126 140,76 160,106"/>
+                <polygon class="f0" points="140,76 192,84 160,106"/>
+                <polygon class="f1" points="110,126 90,90 140,76"/>
+              </g>
+              <text class="ns-cap" x="160" y="24" text-anchor="middle" font-size="8" letter-spacing="3">PILOT</text>
+              <g class="ns-limb" data-cp="1">
+                <polyline points="160,158 160,330"/>
+                <circle cx="160" cy="330" r="3"/>
+                <polygon points="148,256 172,256 178,280 168,298 152,298 142,280"/>
+                <polygon points="122,304 198,304 210,330 198,420 122,420 110,330"/>
+                <text x="160" y="372" text-anchor="middle" font-size="9" letter-spacing="2">CP-01</text>
+                <text x="160" y="384" text-anchor="middle" font-size="7" letter-spacing="2">TORSO</text>
+              </g>
+              <g class="ns-limb" data-cp="2">
+                <polyline points="153,158 153,210 100,210 100,310"/>
+                <circle cx="100" cy="310" r="3"/>
+                <text x="94" y="290" transform="rotate(-90 94 290)" font-size="8" letter-spacing="2">CP-02 R.ARM</text>
+                <polygon points="92,310 114,312 112,340 102,405 90,472 72,470 80,400"/>
+              </g>
+              <g class="ns-limb" data-cp="3">
+                <polyline points="167,158 167,210 220,210 220,310"/>
+                <circle cx="220" cy="310" r="3"/>
+                <text x="214" y="290" transform="rotate(-90 214 290)" font-size="8" letter-spacing="2">CP-03 L.ARM</text>
+                <polygon points="228,310 206,312 208,340 218,405 230,472 248,470 240,400"/>
+              </g>
+              <g class="ns-limb" data-cp="4">
+                <polyline points="174,158 174,190 280,190 280,560 198,560"/>
+                <circle cx="198" cy="560" r="3"/>
+                <text x="274" y="330" transform="rotate(-90 274 330)" font-size="8" letter-spacing="2">CP-04 L.LEG</text>
+                <polygon points="194,428 162,428 164,530 168,630 200,630 196,530"/>
+              </g>
+              <g class="ns-limb" data-cp="5">
+                <polyline points="146,158 146,190 40,190 40,560 122,560"/>
+                <circle cx="122" cy="560" r="3"/>
+                <text x="34" y="330" transform="rotate(-90 34 330)" font-size="8" letter-spacing="2">CP-05 R.LEG</text>
+                <polygon points="126,428 158,428 156,530 152,630 120,630 124,530"/>
+              </g>
+              <text class="ns-cap" x="160" y="645" text-anchor="middle" font-size="8" letter-spacing="3">UNIT</text>
+            </svg>
+          </div>
+
+          <div class="ns-end" id="nsEnd"><span class="ns-tiny">SEQ-END</span><span class="ns-end-name">END OF TEST</span></div>
+        </div>
+      </div>
+
+      <div class="ns-progress">
+        <div class="ns-progress-row"><span>SEQUENCE PROGRESS</span><span id="nsPct">000%</span></div>
+        <div class="ns-track"><div class="ns-fill" id="nsFill"></div></div>
+        <div class="ns-progress-row ns-ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      </div>
+
+      <div class="ns-console">
+        <div class="ns-menu-wrap">
+          <button class="ns-menu-btn" id="nsMenuBtn" type="button" aria-expanded="false" onclick="nsToggleMenu()">
+            <span class="ns-bars"><span></span><span></span><span></span></span>
+            <span>MENU</span>
+          </button>
+          <div class="ns-menu" id="nsMenu">
+            <div class="ns-menu-title"><span>TEST CONFIGURATION</span><span>MAGI-04</span></div>
+            <button class="ns-menu-item" type="button" data-opens="type" aria-expanded="false" onclick="nsToggleSub(this)"><span class="ns-menu-num">01</span><span class="ns-menu-name">TEST TYPE</span><span class="ns-menu-val" id="nsTypeVal">SINGLE</span><span class="ns-menu-arrow">&#9656;</span></button>
+            <button class="ns-menu-item" type="button" data-opens="pilot" aria-expanded="false" onclick="nsToggleSub(this)"><span class="ns-menu-num">02</span><span class="ns-menu-name">PILOT STATE</span><span class="ns-menu-val" id="nsPilotVal">NOMINAL</span><span class="ns-menu-arrow">&#9656;</span></button>
+            <button class="ns-menu-item" type="button" data-opens="speed" aria-expanded="false" onclick="nsToggleSub(this)"><span class="ns-menu-num">03</span><span class="ns-menu-name">SIMULATION SPEED</span><span class="ns-menu-val" id="nsSpeedVal">1.0&times;</span><span class="ns-menu-arrow">&#9656;</span></button>
+            <button class="ns-menu-item" type="button" data-opens="sound" aria-expanded="false" onclick="nsToggleSub(this)"><span class="ns-menu-num">04</span><span class="ns-menu-name">SOUND</span><span class="ns-menu-val" id="nsSoundVal">OFF</span><span class="ns-menu-arrow">&#9656;</span></button>
+            <div class="ns-menu-foot">SLOTS 05&ndash;08 RESERVED</div>
+
+            <!-- windows that open to the right of the menu -->
+            <div class="ns-sub" data-sub="type">
+              <div class="ns-menu-title"><span>TEST TYPE</span><span>01</span></div>
+              <div class="ns-opts" id="nsTypeList"></div>
+            </div>
+            <div class="ns-sub" data-sub="pilot">
+              <div class="ns-menu-title"><span>PILOT STATE</span><span>02</span></div>
+              <div class="ns-opts" id="nsPilotList"></div>
+            </div>
+            <div class="ns-sub" data-sub="speed">
+              <div class="ns-menu-title"><span>SIMULATION SPEED</span><span>03</span></div>
+              <div class="ns-opts" id="nsSpeedList"></div>
+            </div>
+            <div class="ns-sub" data-sub="sound">
+              <div class="ns-menu-title"><span>SOUND</span><span>04</span></div>
+              <div class="ns-wip" id="nsSoundWip">WIP</div>
+              <div class="ns-opts" id="nsSoundList"></div>
+            </div>
+            <div class="ns-sub ns-sub-2" data-sub="count">
+              <div class="ns-menu-title"><span>NUMBER OF TESTS</span><span>01</span></div>
+              <div class="ns-count">
+                <input class="ns-count-input" id="nsCountInput" type="number" inputmode="numeric" min="1" step="1" aria-label="Number of tests">
+                <div class="ns-ctrl-row">
+                  <button class="ns-btn ns-btn-go" id="nsCountOk" type="button" onclick="nsConfirmCount()">OK</button>
+                  <button class="ns-btn ns-btn-abort" type="button" onclick="nsOpenSub('type')">CANCEL</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ns-panels">
+          <div class="ns-panel">
+            <div class="ns-panel-title">SYNC READOUT</div>
+            <div class="ns-row"><span>SYNC RATIO</span><span class="ns-val" id="nsRatio">00.0%</span></div>
+            <div class="ns-row"><span>CURRENT NODE</span><span class="ns-val" id="nsCurrent">---</span></div>
+            <div class="ns-row"><span>GROUPS PASSED</span><span class="ns-val" id="nsPassed">00 / 50</span></div>
+          </div>
+          <div class="ns-panel">
+            <div class="ns-panel-title">INTEGRITY</div>
+            <div class="ns-row"><span>CHECKPOINTS</span><span class="ns-val" id="nsCps">00 / 05</span></div>
+            <div class="ns-row"><span>FAULTS</span><span class="ns-val" id="nsFaults">00</span></div>
+            <div class="ns-row"><span>CROSS-LINKS MET</span><span class="ns-val" id="nsLinks">00 / 04</span></div>
+          </div>
+          <div class="ns-panel">
+            <div class="ns-panel-title">TEST COUNT</div>
+            <div class="ns-runs"><span id="nsRunNow">000</span><span class="ns-run-goal" id="nsRunGoal">/ 001</span></div>
+            <div class="ns-row"><span>MODE</span><span class="ns-val" id="nsRunMode">SINGLE</span></div>
+          </div>
+          <div class="ns-panel">
+            <div class="ns-panel-title">TEST CONTROL</div>
+            <div class="ns-ctrl-row">
+              <button class="ns-btn ns-btn-go" id="nsStartBtn" type="button" onclick="nsInitiate()">INITIATE SYNC</button>
+              <button class="ns-btn ns-btn-abort" type="button" onclick="nsAbort()">ABORT</button>
+            </div>
+            <div class="ns-legend">LEGEND: <span class="standby">&#9632; STANDBY</span> &middot; <span class="activating">&#9632; ACTIVATING</span> &middot; <span class="passed">&#9632; PASSED</span> &middot; <span class="failed">&#9632; FAILED</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ns-footer">
+      <span><span class="live">&#9679;</span> LIVE / CLOCK: <span id="nsClock">--:--:--</span></span>
+      <span>GEHIRN SYS // AUTHORIZED</span>
+      <span>FRAME <span id="nsFrame">000412</span></span>
+    </div>
+    <div class="scanlines"></div>
+  </div>
+</section>
+
 <div class="modal-overlay" id="inputModal">
   <div class="modal-box" style="max-width:420px;">
     <div class="modal-title">DIGITAL INPUT // SELECT MODE</div>
@@ -322,5 +510,7 @@
 <script src="js/app.js" defer></script>
 <script src="js/supercomputer.js" defer></script>
 <script src="js/timer.js" defer></script>
+<script src="js/sync-sound.js" defer></script>
+<script src="js/sync.js" defer></script>
 </body>
 </html>

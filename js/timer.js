@@ -44,11 +44,26 @@ function drawDot(ctx, x, y, bright) {
   ctx.beginPath(); ctx.arc(x+5, y+69, 4, 0, Math.PI*2); ctx.fill();
 }
 
+// Logical size of the readout; the canvas is backed at its real on-screen
+// resolution so the digits stay sharp at any size.
+const SEG_W = 344, SEG_H = 100;
+let segQueued = false;
+function queueSeg() {
+  if (segQueued) return;
+  segQueued = true;
+  requestAnimationFrame(() => { segQueued = false; renderSeg(); });
+}
+
 function renderSeg() {
   const canvas = document.getElementById('segCanvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
+  if (!canvas.clientWidth) return; // tab hidden
+  const fit = Math.min(canvas.clientWidth / SEG_W, canvas.clientHeight / SEG_H);
+  const k = Math.min(6, fit * (window.devicePixelRatio || 1));
+  const W = SEG_W, H = SEG_H, pw = Math.round(W * k), ph = Math.round(H * k);
+  if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
+  ctx.setTransform(pw / W, 0, 0, ph / H, 0, 0);
   ctx.fillStyle = '#0a0a0a';
   ctx.fillRect(0, 0, W, H);
 
@@ -56,7 +71,7 @@ function renderSeg() {
   const bright = finished ? '#FF2200' : tmrState === 'internal' ? '#00FF66' : '#FF6600';
   const dim    = finished ? '#33080044' : tmrState === 'internal' ? '#00332244' : '#2a100044';
 
-  ctx.shadowBlur = 14;
+  ctx.shadowBlur = 14 * k; // blur ignores the transform
   ctx.shadowColor = bright;
 
   const safe = Math.max(0, remainingCs);
@@ -173,7 +188,7 @@ function tmrRender() {
 
   frame++;
   document.getElementById('frameTxt').textContent = 'FRAME ' + String(frame).padStart(6,'0');
-  renderSeg();
+  queueSeg();
 }
 
 function setPreset(s) {

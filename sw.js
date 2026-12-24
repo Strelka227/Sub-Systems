@@ -3,7 +3,7 @@
    Bump CACHE_VERSION whenever app files change so clients update.
    ============================================================ */
 
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v11';
 const SHELL_CACHE = 'magi-shell-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'magi-runtime-' + CACHE_VERSION;
 
@@ -15,6 +15,8 @@ const SHELL_ASSETS = [
   './js/app.js',
   './js/supercomputer.js',
   './js/timer.js',
+  './js/sync-sound.js',
+  './js/sync.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-512-maskable.png',

@@ -36,6 +36,8 @@ function showSystem(target) {
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.system === target));
   document.querySelectorAll('.system').forEach(s => s.classList.toggle('active', s.id === 'sys-' + target));
   fitStage();
+  if (typeof nsFit === 'function') nsFit(); // sync.js loads after this file
+  if (typeof queueSeg === 'function') queueSeg();
 }
 
 document.querySelectorAll('.nav-btn').forEach(btn => {

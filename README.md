@@ -1,26 +1,32 @@
-(This read me is written by Claude. I am not going to remove it because I can't figure out how to delete files on GitHub)
 # NERV MAGI Systems
 
-An Evangelion-flavoured console PWA with two subsystems:
+An Evangelion-flavoured console PWA with three subsystems:
 
 - **SUPERCOMPUTER** — an animated MAGI core array. Feed it single tasks, a continuous
   task stream, or a yes/no question that all six cores vote on. Output goes to the
   line printer log.
 - **TIMER** — a seven-segment countdown with internal/external power states,
   power-draw telemetry and a recharge cycle.
+- **SYNC TEST** — a pilot/unit neural sync sequence: 50 electrode groups light up in
+  order across five branches, wavering before each body checkpoint locks in. MENU sets the test type
+  (single, multiple, continuous), the speed and the pilot state, which sets the
+  fault rate and how badly it wavers; tune both in `NS_PILOT`, and the resweep odds in
+  `NS_RECOVER` and `NS_BREAK`, in `js/sync.js`.
 
 Installable to a phone home screen and fully offline-capable after the first load.
 
 ## Structure
 
 ```
-index.html              markup for both subsystems + modals
+index.html              markup for all subsystems + modals
 manifest.webmanifest    PWA metadata (name, icons, shortcuts, standalone display)
 sw.js                   service worker — offline app-shell cache
 css/styles.css          all styling
 js/app.js               nav, shared helpers, stage scaling, install prompt, SW registration
 js/supercomputer.js     core array simulation
 js/timer.js             countdown subsystem
+js/sync.js              neural sync test subsystem
+js/sync-sound.js        sound framework for it (work in progress, no sounds yet)
 icons/                  generated PNG app icons
 ```
 
